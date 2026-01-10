@@ -21,10 +21,6 @@ fast-crossmap bed hg19ToHg38.over.chain.gz input.bed output.bed
 fast-crossmap bam hg19ToHg38.over.chain.gz input.bam output.bam
 ```
 
-### VCF Format
-```bash
-fast-crossmap vcf hg19ToHg38.over.chain.gz input.vcf output.vcf
-```
 
 ## Step 3: Use Multi-threading
 

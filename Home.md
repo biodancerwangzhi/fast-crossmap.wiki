@@ -17,7 +17,7 @@ Welcome to **FastCrossMap** - a high-performance genome coordinate liftover tool
 | Page | Description |
 |------|-------------|
 | [Installation](Installation) | Install FastCrossMap + download chain files |
-| [Quick Start](Quick-Start) | Get started in 5 minutes |
+| [Quick Start](QuickStart) | Get started in 5 minutes |
 | [Advanced Usage](Advanced) | Detailed format guides, CLI reference, multi-threading, performance |
 | [FAQ](FAQ) | Common questions and troubleshooting |
 | [Contributing](Contributing) | How to contribute + development setup |

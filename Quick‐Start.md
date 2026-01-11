@@ -35,6 +35,22 @@ fast-crossmap vcf hg19ToHg38.over.chain.gz input.vcf hg38.fa output.vcf
 fast-crossmap gvcf hg19ToHg38.over.chain.gz input.g.vcf hg38.fa output.g.vcf
 ```
 
+### GFF/GTF Format
+```bash
+fast-crossmap gff hg19ToHg38.over.chain.gz input.gff output.gff
+fast-crossmap gff hg19ToHg38.over.chain.gz input.gtf output.gtf
+```
+
+### Wiggle Format
+```bash
+fast-crossmap wig hg19ToHg38.over.chain.gz input.wig output.wig
+```
+
+### BigWig Format
+```bash
+fast-crossmap bigwig hg19ToHg38.over.chain.gz input.bw output.bw
+```
+
 ### MAF Format (requires reference genome and build name)
 ```bash
 fast-crossmap maf hg19ToHg38.over.chain.gz input.maf hg38.fa -b hg38 output.maf

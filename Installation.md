@@ -1,76 +1,45 @@
-# Installation Guide
-
-This guide covers all methods to install FastCrossMap on different platforms.
+# Installation
 
 ## System Requirements
 
-- **Operating System**: Linux, macOS, or Windows
-- **Memory**: Minimum 512 MB RAM (recommended 2 GB+)
-- **Disk Space**: ~10 MB for binary, additional space for chain files
-
-**Note**: Windows builds do not include BAM/SAM/CRAM support due to htslib dependencies. For BAM processing, use Linux or macOS.
+- **OS**: Linux, macOS, or Windows
+- **Memory**: 512 MB minimum (2 GB+ recommended)
+- **Note**: Windows builds do not support BAM/SAM/CRAM format
 
 ---
 
 ## Method 1: Pre-built Binaries (Recommended)
 
-Download pre-compiled binaries from the [Releases page](https://github.com/biodancerwangzhi/fast-crossmap/releases).
+Download from [Releases](https://github.com/biodancerwangzhi/fast-crossmap/releases).
 
-### Linux (x86_64)
-
+### Linux
 ```bash
-# Download
 wget https://github.com/biodancerwangzhi/fast-crossmap/releases/latest/download/fast-crossmap-linux-x64.tar.gz
-
-# Extract
 tar -xzf fast-crossmap-linux-x64.tar.gz
-
-# Make executable
 chmod +x fast-crossmap
-
-# Test
 ./fast-crossmap --version
-
-# Optional: Move to PATH
-sudo mv fast-crossmap /usr/local/bin/
 ```
 
 ### macOS (Apple Silicon)
-
 ```bash
 wget https://github.com/biodancerwangzhi/fast-crossmap/releases/latest/download/fast-crossmap-macos-arm64.tar.gz
 tar -xzf fast-crossmap-macos-arm64.tar.gz
 chmod +x fast-crossmap
-./fast-crossmap --version
 ```
 
-### Windows (x86_64)
-
-**Note**: Windows builds do not support BAM/SAM/CRAM format.
-
-1. Download `fast-crossmap-windows-x64.zip` from [Releases](https://github.com/biodancerwangzhi/fast-crossmap/releases)
-2. Extract the ZIP file
-3. Run: `fast-crossmap.exe --version`
+### Windows
+Download `fast-crossmap-windows-x64.zip`, extract, and run `fast-crossmap.exe --version`
 
 ---
 
 ## Method 2: Build from Source
 
-### Prerequisites
-
-- **Rust**: Version 1.70 or later
-- **Git**: For cloning the repository
-
-### Install Rust
-
 ```bash
+# Install Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
-```
 
-### Build FastCrossMap
-
-```bash
+# Build
 git clone https://github.com/biodancerwangzhi/fast-crossmap.git
 cd fast-crossmap
 cargo build --release
@@ -79,16 +48,40 @@ cargo build --release
 
 ---
 
-## Verify Installation
+## Download Chain Files
 
+Chain files are required for coordinate conversion. Download from UCSC:
+
+### Human Genome
 ```bash
-fast-crossmap --version
-fast-crossmap --help
+# hg19 → hg38
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg19/liftOver/hg19ToHg38.over.chain.gz
+
+# hg38 → hg19
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg38/liftOver/hg38ToHg19.over.chain.gz
 ```
+
+### Mouse Genome
+```bash
+# mm10 → mm39
+wget https://hgdownload.cse.ucsc.edu/goldenpath/mm10/liftOver/mm10ToMm39.over.chain.gz
+
+# mm39 → mm10
+wget https://hgdownload.cse.ucsc.edu/goldenpath/mm39/liftOver/mm39ToMm10.over.chain.gz
+```
+
+### Reference Genomes (for VCF/GVCF/MAF)
+```bash
+# hg38 reference (required for VCF/GVCF/MAF conversion)
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/hg38.fa.gz
+gunzip hg38.fa.gz
+```
+
+Browse all chain files: https://hgdownload.cse.ucsc.edu/downloads.html
 
 ---
 
 ## Next Steps
 
-- [Quick Start Guide](Quick-Start) - Get started in 5 minutes
-- [Download Chain Files](Chain-Files) - Get coordinate conversion files
+- [Quick Start](Quick-Start) - Get started in 5 minutes
+- [Advanced Usage](Advanced) - Detailed format guides

@@ -16,7 +16,7 @@ Welcome to the **FastCrossMap** documentation! FastCrossMap is a high-performanc
 
 ### Getting Started
 - [Installation Guide](Installation) - How to install FastCrossMap
-- [Quick Start](Quick-Start) - Get started in 5 minutes
+- [Quick Start](Quick‐Start) - Get started in 5 minutes
 - [Download Chain Files](Chain-Files) - Where to get chain files
 
 ### Usage Guides
